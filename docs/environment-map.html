@@ -1,259 +1,187 @@
-<title>Three Surfaces, Three Substrates</title>
+<title>Two Grounds, Three Surfaces</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root{
-    --paper:#EFF3F5;
-    --card:#FFFFFF;
-    --ink:#16232E;
-    --muted:#5C6F7C;
-    --rule:#CBD6DC;
-    --accent:#A8531F;
-    --accent-soft:#F2E2D5;
-    --thick:#2F6A4F;
-    --thin:#8A6A1F;
+    --paper:#EFF3F5; --card:#FFFFFF; --ink:#16232E; --muted:#5C6F7C;
+    --rule:#CBD6DC; --accent:#A8531F; --thick:#2F6A4F; --thin:#8A6A1F;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --paper:#0F1A21;
-      --card:#16232B;
-      --ink:#E2EAEF;
-      --muted:#8DA1AD;
-      --rule:#2A3A45;
-      --accent:#E4924F;
-      --accent-soft:#38240F;
-      --thick:#6FBF95;
-      --thin:#D6AC56;
+      --paper:#0F1A21; --card:#16232B; --ink:#E2EAEF; --muted:#8DA1AD;
+      --rule:#2A3A45; --accent:#E4924F; --thick:#6FBF95; --thin:#D6AC56;
     }
   }
   :root[data-theme="dark"]{
-    --paper:#0F1A21;
-    --card:#16232B;
-    --ink:#E2EAEF;
-    --muted:#8DA1AD;
-    --rule:#2A3A45;
-    --accent:#E4924F;
-    --accent-soft:#38240F;
-    --thick:#6FBF95;
-    --thin:#D6AC56;
+    --paper:#0F1A21; --card:#16232B; --ink:#E2EAEF; --muted:#8DA1AD;
+    --rule:#2A3A45; --accent:#E4924F; --thick:#6FBF95; --thin:#D6AC56;
   }
   *{box-sizing:border-box}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
-    font-size:15px;
-    line-height:1.6;
-    margin:0;
-  }
-  .wrap{max-width:960px;margin:0 auto;padding-inline:20px;padding-block:44px 72px}
+  body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;line-height:1.6;margin:0}
+  .wrap{max-width:980px;margin:0 auto;padding-inline:20px;padding-block:44px 72px}
   header{border-bottom:1px solid var(--rule);padding-bottom:26px;margin-bottom:34px}
-  .eyebrow{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;
-    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--muted);margin:0 0 14px
-  }
-  h1{
-    font-family:Spectral,Georgia,serif;font-weight:600;
-    font-size:clamp(30px,5.4vw,44px);line-height:1.12;
-    margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em;
-  }
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  h1{font-family:Spectral,Georgia,serif;font-weight:600;font-size:clamp(30px,5.4vw,44px);line-height:1.12;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
   .standfirst{font-size:17px;color:var(--muted);margin:0;max-width:62ch;text-wrap:balance}
-  .provenance{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;
-    color:var(--muted);margin:20px 0 0;padding-left:14px;
-    border-left:2px solid var(--accent);line-height:1.65;max-width:70ch;
-  }
-  h2{
-    font-family:Spectral,Georgia,serif;font-weight:600;font-size:23px;
-    margin:52px 0 16px;letter-spacing:-.005em;
-  }
+  .provenance{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin:20px 0 0;padding-left:14px;border-left:2px solid var(--accent);line-height:1.65;max-width:72ch}
+  h2{font-family:Spectral,Georgia,serif;font-weight:600;font-size:23px;margin:52px 0 16px;letter-spacing:-.005em}
   p{max-width:70ch}
   figure{margin:0 0 8px}
   .figbox{overflow-x:auto;padding-block:8px}
-  svg.map{display:block;min-width:760px;width:100%;height:auto;color:var(--ink)}
+  svg.map{display:block;min-width:820px;width:100%;height:auto;color:var(--ink)}
   .mk-ink{fill:var(--ink)}
-  .mk-mut{fill:var(--muted)}
-  figcaption{
-    font-size:13.5px;color:var(--muted);margin-top:14px;
-    max-width:74ch;line-height:1.6;
-  }
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:74ch;line-height:1.6}
   figcaption b{color:var(--ink);font-weight:500}
   .tablebox{overflow-x:auto;margin-top:8px}
-  table{border-collapse:collapse;width:100%;min-width:660px;font-size:13.5px}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
   th,td{text-align:left;padding:11px 14px 11px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
-  th{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;
-    font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--muted);font-weight:500;border-bottom-width:1px
-  }
-  td.surface{font-weight:600;white-space:nowrap}
-  td code, .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px}
-  .tag{
-    display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;
-    font-size:10px;letter-spacing:.1em;text-transform:uppercase;
-    padding:2px 7px;border:1px solid currentColor;border-radius:2px;white-space:nowrap
-  }
-  .t-thick{color:var(--thick)}
-  .t-thin{color:var(--thin)}
-  .t-absent{color:var(--accent)}
+  th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  td.k{font-weight:600;white-space:nowrap}
+  td code,.mono{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+  .was{color:var(--muted)}
+  .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+  .t-thick{color:var(--thick)} .t-thin{color:var(--thin)} .t-att{color:var(--accent)}
   ul.gaps{list-style:none;padding:0;margin:0;max-width:74ch}
-  ul.gaps li{
-    padding:14px 0 14px 26px;border-bottom:1px solid var(--rule);position:relative
-  }
-  ul.gaps li::before{
-    content:"";position:absolute;left:0;top:23px;width:12px;height:0;
-    border-top:1px dashed var(--accent)
-  }
-  ul.gaps li b{font-weight:600}
-  .status{
-    margin-top:52px;border:1px solid var(--rule);border-left:3px solid var(--accent);
-    background:var(--card);padding:22px 24px;max-width:74ch
-  }
-  .status h3{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-    margin:0 0 12px;font-weight:500
-  }
+  ul.gaps li{padding:14px 0 14px 26px;border-bottom:1px solid var(--rule);position:relative}
+  ul.gaps li::before{content:"";position:absolute;left:0;top:23px;width:12px;height:0;border-top:1px dashed var(--accent)}
+  .status{margin-top:52px;border:1px solid var(--rule);border-left:3px solid var(--accent);background:var(--card);padding:22px 24px;max-width:74ch}
+  .status h3{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:500}
   .status p{font-size:13.5px;margin:0 0 10px;max-width:none}
   .status p:last-child{margin-bottom:0}
+  a{color:var(--accent)}
 </style>
 
 <div class="wrap">
 
 <header>
-  <p class="eyebrow">MAJI · execution substrate map</p>
-  <h1>Three Surfaces, Three Substrates</h1>
-  <p class="standfirst">Cowork, Claude Code and Claude Science all take dispatches from the same whiteboard — but they do not stand on the same ground, and one of them is not on your computer at all.</p>
-  <p class="provenance">Assembled 2026-09-20 from direct inspection of this Claude&nbsp;Code session, plus <span class="mono">MAJI_Analysis_Whiteboard_Dispatch_Architecture_v0_1</span> and <span class="mono">claude_science_0125_bug_report</span> in Drive. No item below is drawn from recall alone.</p>
+  <p class="eyebrow">MAJI · execution substrate map · rev 2</p>
+  <h1>Two Grounds, Three Surfaces</h1>
+  <p class="standfirst">The WSL2 lane is gone. Cowork is the last surface standing entirely on your own disk, and Claude Science now has a foot on either side of the line.</p>
+  <p class="provenance">Revised 2026-12-16, replacing the 2026-09-20 map, which is now wrong in three places. Sources: this container, the synced skill set, <span class="mono">claude-science-migration</span>, and the published migration FAQ. Migration itself is your report, not something this session could inspect.</p>
 </header>
 
 <figure>
   <div class="figbox">
-  <svg class="map" viewBox="0 0 880 640" role="img" aria-label="One dispatch from the chat whiteboard reaches three execution surfaces standing on three different substrates: Cowork on the Windows filesystem and Claude Science on WSL2 Ubuntu, both on one local machine, and Claude Code in an ephemeral Anthropic cloud container outside it. The dispatch itself leaves no registry record.">
+  <svg class="map" viewBox="0 0 900 650" role="img" aria-label="The chat whiteboard dispatches to three surfaces across two grounds. Cowork stands entirely on the Windows host. Claude Code stands entirely in Anthropic's cloud. Claude Science now straddles both: cloud by default, local through the Claude desktop app. The standalone Science app on WSL2 Ubuntu is drawn as a vacated slot, its access having ended on 16 December 2026.">
     <defs>
-      <marker id="ar-ink" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <marker id="ar" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
         <polygon class="mk-ink" points="0,0 9,3.5 0,7"/>
-      </marker>
-      <marker id="ar-mut" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse">
-        <polygon class="mk-mut" points="0,0 8,3 0,6"/>
       </marker>
     </defs>
 
-    <!-- ===== chat / whiteboard ===== -->
-    <rect x="300" y="26" width="280" height="80" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="440" y="54" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="16" font-weight="600" fill="currentColor">Chat — the whiteboard</text>
-    <text x="440" y="74" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="12" fill="var(--muted)">human present · originates every dispatch</text>
-    <text x="440" y="93" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="var(--accent)">highest authority · no record kept</text>
+    <!-- chat -->
+    <rect x="318" y="24" width="280" height="78" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.6"/>
+    <text x="458" y="52" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="16" font-weight="600" fill="currentColor">Chat — the whiteboard</text>
+    <text x="458" y="71" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="12" fill="var(--muted)">human present · originates every dispatch</text>
+    <text x="458" y="90" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="var(--accent)">highest authority · still no record kept</text>
 
-    <!-- ===== dispatch bus ===== -->
-    <line x1="440" y1="106" x2="440" y2="178" stroke="currentColor" stroke-width="1.6"/>
-    <line x1="161" y1="178" x2="725" y2="178" stroke="currentColor" stroke-width="1.6"/>
-    <line x1="161" y1="178" x2="161" y2="258" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar-ink)"/>
-    <line x1="411" y1="178" x2="411" y2="258" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar-ink)"/>
-    <line x1="725" y1="178" x2="725" y2="258" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar-ink)"/>
-    <text x="452" y="164" font-family="'IBM Plex Sans',sans-serif" font-size="12" fill="currentColor">dispatch — instruction, scope, premises</text>
-    <circle cx="440" cy="142" r="4.5" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.6"/>
-    <text x="452" y="201" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="var(--accent)">never registered — no witness on the wire</text>
+    <!-- dispatch bus -->
+    <line x1="458" y1="102" x2="458" y2="172" stroke="currentColor" stroke-width="1.6"/>
+    <line x1="152" y1="172" x2="764" y2="172" stroke="currentColor" stroke-width="1.6"/>
+    <line x1="152" y1="172" x2="152" y2="246" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="472" y1="172" x2="472" y2="246" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="764" y1="172" x2="764" y2="246" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+    <circle cx="458" cy="138" r="4.5" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.6"/>
+    <text x="478" y="131" font-family="'IBM Plex Sans',sans-serif" font-size="12" fill="currentColor">dispatch — instruction, scope, premises</text>
+    <text x="478" y="162" font-family="'IBM Plex Mono',monospace" font-size="11" fill="var(--accent)">still unregistered — no witness on the wire</text>
 
-    <!-- ===== boundary: local machine ===== -->
-    <rect x="24" y="212" width="524" height="294" rx="3" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="7 4"/>
-    <text x="42" y="240" font-family="'IBM Plex Mono',monospace" font-size="12" letter-spacing="0.08em" fill="var(--muted)">YOUR COMPUTER — ONE WINDOWS HOST</text>
+    <!-- grounds -->
+    <rect x="24" y="210" width="444" height="400" rx="3" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="7 4"/>
+    <text x="42" y="236" font-family="'IBM Plex Mono',monospace" font-size="12" letter-spacing="0.08em" fill="var(--muted)">YOUR WINDOWS HOST</text>
+    <rect x="476" y="210" width="400" height="330" rx="3" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="7 4"/>
+    <text x="858" y="236" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-size="12" letter-spacing="0.08em" fill="var(--accent)">ANTHROPIC-HOSTED</text>
 
-    <!-- ===== boundary: cloud ===== -->
-    <rect x="596" y="212" width="258" height="294" rx="3" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="7 4"/>
-    <text x="614" y="240" font-family="'IBM Plex Mono',monospace" font-size="12" letter-spacing="0.08em" fill="var(--accent)">NOT YOUR COMPUTER</text>
+    <!-- Cowork -->
+    <rect x="52" y="250" width="200" height="250" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/>
+    <text x="68" y="280" font-family="'IBM Plex Sans',sans-serif" font-size="16" font-weight="600" fill="currentColor">Cowork</text>
+    <line x1="68" y1="292" x2="236" y2="292" stroke="var(--rule)" stroke-width="1"/>
+    <text x="68" y="316" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">STANDS ON</text>
+    <text x="68" y="333" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="currentColor">Windows native</text>
+    <text x="68" y="361" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">REACHES</text>
+    <text x="68" y="378" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="currentColor">C:\Users\davis\</text>
+    <text x="68" y="393" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="currentColor">…\Pfizer\ABACUS</text>
+    <text x="68" y="421" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">RECORDS</text>
+    <text x="68" y="438" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="currentColor">AMF registry · hashes</text>
+    <text x="68" y="464" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--thin)">last evidence 2026-09-14</text>
+    <text x="68" y="482" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--muted)">not re-verified since</text>
 
-    <!-- ===== card: Cowork ===== -->
-    <rect x="48" y="262" width="226" height="216" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="66" y="292" font-family="'IBM Plex Sans',sans-serif" font-size="16" font-weight="600" fill="currentColor">Cowork</text>
-    <line x1="66" y1="304" x2="256" y2="304" stroke="var(--rule)" stroke-width="1"/>
-    <text x="66" y="328" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">STANDS ON</text>
-    <text x="66" y="345" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">C:\Users\davis\</text>
-    <text x="66" y="373" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">REACHES</text>
-    <text x="66" y="390" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">OneDrive\Documents\</text>
-    <text x="66" y="405" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">Pfizer\ABACUS</text>
-    <text x="66" y="433" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">RECORDS</text>
-    <text x="66" y="450" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">AMF registry · hashes</text>
-    <text x="66" y="468" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--muted)">seen working 2026-09-14</text>
+    <!-- Science, straddling -->
+    <rect x="332" y="250" width="280" height="250" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.6"/>
+    <text x="348" y="280" font-family="'IBM Plex Sans',sans-serif" font-size="16" font-weight="600" fill="currentColor">Claude Science</text>
+    <line x1="348" y1="292" x2="596" y2="292" stroke="var(--rule)" stroke-width="1"/>
+    <line x1="472" y1="300" x2="472" y2="408" stroke="var(--rule)" stroke-width="1"/>
 
-    <!-- ===== card: Science ===== -->
-    <rect x="298" y="262" width="226" height="216" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="316" y="292" font-family="'IBM Plex Sans',sans-serif" font-size="16" font-weight="600" fill="currentColor">Claude Science</text>
-    <line x1="316" y1="304" x2="506" y2="304" stroke="var(--rule)" stroke-width="1"/>
-    <text x="316" y="328" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">STANDS ON</text>
-    <text x="316" y="345" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">WSL2 · Ubuntu 24.04.4</text>
-    <text x="316" y="373" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">REACHES</text>
-    <text x="316" y="390" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">Linux fs · 24 bundled</text>
-    <text x="316" y="405" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">MCP connectors</text>
-    <text x="316" y="433" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">RECORDS</text>
-    <text x="316" y="450" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">artifacts · exec log</text>
-    <text x="316" y="468" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--accent)">last seen 2026-07-31 · v0.1.25</text>
+    <text x="348" y="316" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">LOCAL LANE</text>
+    <text x="348" y="333" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="currentColor">opt-in, per job</text>
+    <text x="348" y="349" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="currentColor">via desktop app</text>
+    <text x="348" y="365" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="currentColor">code in a VM</text>
+    <text x="348" y="381" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="currentColor">folders you add</text>
+    <text x="348" y="397" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="currentColor">Mac · Intel/AMD PC</text>
 
-    <!-- ===== card: Code ===== -->
-    <rect x="616" y="262" width="218" height="216" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="634" y="292" font-family="'IBM Plex Sans',sans-serif" font-size="16" font-weight="600" fill="currentColor">Claude Code (web)</text>
-    <line x1="634" y1="304" x2="816" y2="304" stroke="var(--rule)" stroke-width="1"/>
-    <text x="634" y="328" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">STANDS ON</text>
-    <text x="634" y="345" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">ephemeral container</text>
-    <text x="634" y="373" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">REACHES</text>
-    <text x="634" y="390" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">/home/user/MAJI</text>
-    <text x="634" y="405" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">github · 8 MCP servers</text>
-    <text x="634" y="433" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">RECORDS</text>
-    <text x="634" y="450" font-family="'IBM Plex Mono',monospace" font-size="12" fill="currentColor">git commits · branch</text>
-    <text x="634" y="468" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--muted)">this session, right now</text>
+    <text x="488" y="316" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--accent)">CLOUD LANE</text>
+    <text x="488" y="333" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="currentColor">the default</text>
+    <text x="488" y="349" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="currentColor">code in the cloud</text>
+    <text x="488" y="365" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="currentColor">idle → RAM cleared</text>
+    <text x="488" y="381" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="currentColor">Claude reruns code</text>
+    <text x="488" y="397" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="currentColor">featured connectors</text>
 
-    <!-- ===== account layer ===== -->
-    <line x1="161" y1="550" x2="161" y2="484" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar-mut)"/>
-    <line x1="411" y1="550" x2="411" y2="484" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar-mut)"/>
-    <line x1="725" y1="550" x2="725" y2="484" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar-mut)"/>
-    <rect x="48" y="550" width="786" height="54" rx="3" fill="var(--card)" stroke="var(--rule)" stroke-width="1.2"/>
-    <text x="66" y="574" font-family="'IBM Plex Sans',sans-serif" font-size="13.5" font-weight="600" fill="currentColor">Account layer — 24 synced skills, shared connectors</text>
-    <text x="66" y="593" font-family="'IBM Plex Sans',sans-serif" font-size="11.5" fill="var(--muted)">the one thing all three surfaces genuinely share — though only verified from inside Code</text>
+    <line x1="348" y1="420" x2="596" y2="420" stroke="var(--rule)" stroke-width="1"/>
+    <text x="348" y="440" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--accent)">migrated — your report, not inspected</text>
+    <text x="348" y="458" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--muted)">sign-ins, custom connectors and</text>
+    <text x="348" y="474" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--muted)">API keys did not come over</text>
+
+    <!-- Code -->
+    <rect x="664" y="250" width="200" height="250" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/>
+    <text x="680" y="280" font-family="'IBM Plex Sans',sans-serif" font-size="16" font-weight="600" fill="currentColor">Claude Code</text>
+    <line x1="680" y1="292" x2="848" y2="292" stroke="var(--rule)" stroke-width="1"/>
+    <text x="680" y="316" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">STANDS ON</text>
+    <text x="680" y="333" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="currentColor">ephemeral container</text>
+    <text x="680" y="361" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">REACHES</text>
+    <text x="680" y="378" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="currentColor">/home/user/MAJI</text>
+    <text x="680" y="393" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="currentColor">gh CLI · 13 MCP</text>
+    <text x="680" y="421" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">RECORDS</text>
+    <text x="680" y="438" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="currentColor">git — only if pushed</text>
+    <text x="680" y="464" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--thick)">verified this session</text>
+    <text x="680" y="482" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--muted)">rebuilt twice today</text>
+
+    <!-- vacated slot -->
+    <rect x="52" y="528" width="390" height="62" rx="3" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <text x="68" y="552" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="600" fill="var(--accent)">Standalone Science app · WSL2 Ubuntu 24.04.4</text>
+    <text x="68" y="571" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--muted)">access ended 2026-12-16 · this substrate has left the map</text>
   </svg>
   </div>
-  <figcaption><b>One dispatch, three grounds.</b> The bus at the top is the same instruction reaching all three surfaces; the circle marks where it passes without leaving a record. What differs below the bus is the substrate — a Windows filesystem, a WSL2 Linux filesystem, and a cloud container that is reclaimed when this session ends. Cowork and Science cannot see each other's paths without a translation; Code cannot see either of them at all.</figcaption>
+  <figcaption><b>The centre of gravity moved off your disk.</b> In September two of three surfaces ran locally and the cloud box was the odd one out. Today only Cowork is wholly local, Science chooses its ground per job, and the WSL2 Linux environment — with its 24 bundled connectors and the lock-contention bug you filed — is no longer part of the architecture at all. The dispatch bus is unchanged, including the gap: nothing on it is recorded.</figcaption>
 </figure>
+
+<h2>What moved since the September map</h2>
+
+<div class="tablebox">
+<table>
+  <thead><tr><th>Element</th><th>2026-09-20</th><th>Now</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Claude Science</td><td class="was">Standalone app, WSL2 · Ubuntu 24.04.4, v0.1.25, 24 bundled connectors</td><td>Inside Claude. Cloud by default; local lane through the desktop app, code in a VM. Standalone access ended today.</td></tr>
+    <tr><td class="k">GitHub route</td><td class="was">Built-in GitHub MCP server</td><td>Retired for your org — <code>gh api</code> REST, gh 2.89.0. GraphQL refused, so <code>gh pr</code>/<code>gh issue</code> fail.</td></tr>
+    <tr><td class="k">Research stack</td><td class="was">PubMed only</td><td>Elicit, OpenAlex, Scite, bioRxiv, ChEMBL, Clinical&nbsp;Trials added</td></tr>
+    <tr><td class="k">Account layer</td><td class="was">24 synced skills, no plugins</td><td>39 synced skills, 1 plugin (<code>cc-plugin-agents-md</code>)</td></tr>
+    <tr><td class="k">The boundary</td><td class="was">Absolute — no path from cloud to your disk</td><td>Remote Control exists and could bridge it. No folder is shared, so in fact it is still uncrossed.</td></tr>
+    <tr><td class="k">Ephemerality</td><td class="was">Asserted</td><td>Demonstrated — this container was rebuilt twice mid-conversation. The map survived only because it was pushed.</td></tr>
+  </tbody>
+</table>
+</div>
 
 <h2>What each claim rests on</h2>
 
 <div class="tablebox">
 <table>
-  <thead>
-    <tr><th>Surface</th><th>Substrate</th><th>Evidence</th><th>Support</th></tr>
-  </thead>
+  <thead><tr><th>Claim</th><th>Evidence</th><th>Support</th></tr></thead>
   <tbody>
-    <tr>
-      <td class="surface">Cowork</td>
-      <td>Windows-native filesystem<br><code>C:\Users\davis\OneDrive\…\ABACUS</code></td>
-      <td>Path recorded in the README of <span class="mono">ABACUS_figure_candidates_inventory_260914</span>, built in a Cowork session 2026-09-14</td>
-      <td><span class="tag t-thick">Thick</span></td>
-    </tr>
-    <tr>
-      <td class="surface">Claude Science</td>
-      <td>WSL2 · Ubuntu 24.04.4 LTS<br>app v0.1.25, 24 bundled connectors</td>
-      <td>Your own bug report, <span class="mono">claude_science_0125_bug_report</span>, 2026-07-31</td>
-      <td><span class="tag t-thin">Thin — 7 weeks stale</span></td>
-    </tr>
-    <tr>
-      <td class="surface">Claude Code</td>
-      <td>Ephemeral Linux container in Anthropic's cloud<br><code>/home/user/MAJI</code>, hostname <code>vm</code></td>
-      <td>Direct inspection of this session</td>
-      <td><span class="tag t-thick">Thick</span></td>
-    </tr>
-    <tr>
-      <td class="surface">Account layer</td>
-      <td>24 skills under <code>~/.claude/skills/synced/</code>; 8 MCP servers live</td>
-      <td>Direct inspection — but of the Code container only</td>
-      <td><span class="tag t-thin">Thin</span></td>
-    </tr>
-    <tr>
-      <td class="surface">Chat</td>
-      <td>Whiteboard; originates dispatches, keeps no record</td>
-      <td><span class="mono">MAJI_Analysis_Whiteboard_Dispatch_Architecture_v0_1</span> §6 (CAA table)</td>
-      <td><span class="tag t-thick">Thick</span></td>
-    </tr>
+    <tr><td class="k">Code · cloud, ephemeral</td><td>Direct inspection; two container rebuilds observed in one conversation</td><td><span class="tag t-thick">Thick</span></td></tr>
+    <tr><td class="k">Science · cloud default, local via desktop app</td><td>Published migration FAQ, read today</td><td><span class="tag t-thick">Thick</span></td></tr>
+    <tr><td class="k">Science · already migrated</td><td>Your statement, 2026-12-16</td><td><span class="tag t-att">Attested</span></td></tr>
+    <tr><td class="k">Account layer · 39 skills, 1 plugin</td><td>Counted in this container only</td><td><span class="tag t-thin">Thin</span></td></tr>
+    <tr><td class="k">Cowork · Windows-native</td><td>ABACUS inventory README, 2026-09-14 — three months old, not re-checked</td><td><span class="tag t-thin">Thin</span></td></tr>
+    <tr><td class="k">Chat · authority without record</td><td>Your own analysis, §6 CAA table</td><td><span class="tag t-thick">Thick</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -261,18 +189,19 @@
 <h2>What this diagram does not show</h2>
 
 <ul class="gaps">
-  <li><b>Whether Claude Code also runs locally.</b> The Code environment you are reading right now is the cloud one. If you also run the CLI under WSL or on Windows, that is a fourth environment and it is invisible from here.</li>
-  <li><b>Science as it stands today.</b> Everything in that card is from 2026-07-31. The version has almost certainly moved, and the connector-starvation behaviour may be fixed.</li>
-  <li><b>Whether the 24 skills really are shared.</b> They sit in a directory named <span class="mono">synced</span>, which implies account-level distribution — but I only counted them in this container. Cowork and Science were not inspected.</li>
-  <li><b>How Cowork reaches the filesystem.</b> A <code>C:\</code> path proves it touches Windows storage; it does not prove Cowork runs Windows-native rather than reaching across from WSL.</li>
-  <li><b>The return path.</b> Your own §3.4 names it: dispatches go out composed, results come back read as summaries. The asymmetry is real but it is not a substrate fact, so it is not drawn.</li>
+  <li><b>Whether your connectors came back.</b> The FAQ is explicit that connector sign-ins, custom connectors and saved API keys do not carry over, and that you must grant "Always allow" again. If Science looks thinner than it did, that is the likely cause — and it is the one item here worth checking today.</li>
+  <li><b>Cowork, at all, since September.</b> It is the only surface that did not change in this revision, and the only reason is that nothing re-checked it.</li>
+  <li><b>Whether the local Science lane works on your machine.</b> The FAQ requires an Intel or AMD Windows PC for it. Yours is Windows; the processor is not something this session can see.</li>
+  <li><b>Where your migrated projects physically sit.</b> The FAQ says a copy goes to your Claude account and the originals stay put — it does not say where natively-created in-Claude projects live.</li>
+  <li><b>Your old <span class="mono">.claude-science</span> folder.</b> Still on your disk, still the only copy of anything you did not add. Nothing here touched it.</li>
 </ul>
 
 <div class="status">
   <h3>GBG status</h3>
-  <p><b>Mode:</b> Rigorous. <b>Retrieval:</b> project knowledge (Drive, 4 documents) and direct container inspection; no web, no PubMed, none needed.</p>
-  <p><b>Gated:</b> your original request was for the environments "on my computer." One of the three is not on your computer, and I have no read access to the other two — so the Cowork and Science cards are reconstructed from artifacts those surfaces left behind, not from inspecting them. Every such item is dated and sourced above rather than asserted.</p>
-  <p><b>Bias note:</b> the whiteboard/dispatch frame is yours, and I have drawn inside it rather than questioning it — the same sycophancy exposure §7 of your own analysis flags. The substrate split is the one finding here that did not come from your framing; it came from the paths.</p>
+  <p><b>Mode:</b> Rigorous. <b>Retrieval:</b> this container, the synced skill set, the <span class="mono">claude-science-migration</span> skill, and the published FAQ at <a href="https://claude.com/docs/claude-science/migration-faq">claude.com/docs/claude-science/migration-faq</a>.</p>
+  <p><b>Attested, not verified:</b> that the migration is done. You reported it; I have no instrument that can see it, and I have not promoted it to fact. Everything downstream of it in the Science card is conditional on that report being right.</p>
+  <p><b>Downgraded:</b> Cowork moves from Thick to Thin. Nothing about it changed except the age of its evidence, which is the point — a card that was accurate in September is not thereby accurate now.</p>
+  <p><b>Bias note:</b> the September map's own framing was the thing most likely to survive unexamined into this revision, and the sycophancy risk ran toward confirming it. It did not survive: the three-substrate claim in its title was wrong within weeks, and the "absolute boundary" claim is now wrong in principle.</p>
 </div>
 
 </div>
