@@ -103,8 +103,9 @@
     <text x="68" y="393" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="currentColor">…\Pfizer\ABACUS</text>
     <text x="68" y="421" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="0.12em" fill="var(--muted)">RECORDS</text>
     <text x="68" y="438" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="currentColor">AMF registry · hashes</text>
-    <text x="68" y="464" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--thin)">last evidence 2026-09-14</text>
-    <text x="68" y="482" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--muted)">not re-verified since</text>
+    <text x="68" y="453" font-family="'IBM Plex Mono',monospace" font-size="11.5" fill="var(--accent)">— corroborating only</text>
+    <text x="68" y="476" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--thin)">acceptance leg: laptop</text>
+    <text x="68" y="492" font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="var(--muted)">no Drive write since 09-14</text>
 
     <!-- Science, straddling -->
     <rect x="332" y="250" width="280" height="250" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="1.6"/>
@@ -180,7 +181,7 @@
     <tr><td class="k">Science · cloud default, local via desktop app</td><td>Published migration FAQ, read today</td><td><span class="tag t-thick">Thick</span></td></tr>
     <tr><td class="k">Science · already migrated</td><td>Your statement, 2026-12-16</td><td><span class="tag t-att">Attested</span></td></tr>
     <tr><td class="k">Account layer · 39 skills, 1 plugin</td><td>Counted in this container only</td><td><span class="tag t-thin">Thin</span></td></tr>
-    <tr><td class="k">Cowork · Windows-native</td><td>ABACUS inventory README, 2026-09-14 — three months old, not re-checked</td><td><span class="tag t-thin">Thin</span></td></tr>
+    <tr><td class="k">Cowork · Windows-native</td><td>ABACUS inventory README, 2026-09-14. Re-checked today: nothing you own has reached Drive since, so the date stands — but Cowork writes to OneDrive and the registry, and neither is visible from here</td><td><span class="tag t-thin">Thin</span></td></tr>
     <tr><td class="k">Chat · authority without record</td><td>Your own analysis, §6 CAA table</td><td><span class="tag t-thick">Thick</span></td></tr>
   </tbody>
 </table>
@@ -190,7 +191,7 @@
 
 <ul class="gaps">
   <li><b>Whether each connector is switched on inside Science.</b> The sign-ins are confirmed present — probed live, 2026-12-16 — but sign-in and per-surface enablement are different things, and Science's own enabled list is not readable from this session. Nor are the "Always allow" permission grants, which the FAQ says must be chosen again.</li>
-  <li><b>Cowork, at all, since September.</b> It is the only surface that did not change in this revision, and the only reason is that nothing re-checked it.</li>
+  <li><b>Whether Cowork has actually run since September.</b> Checked, and the result is a weak null: no file you own has been written to Drive since 2026-09-14, and recent Drive traffic is all documents shared <em>to</em> you. But Cowork's real outputs land in <span class="mono">OneDrive\Documents\Pfizer\ABACUS</span> and in <span class="mono">ABACUS_NG_output_registry_Davis.xlsx</span> — neither reachable from a cloud session. Absence from Drive is not absence of work.</li>
   <li><b>Whether the local Science lane works on your machine.</b> The FAQ requires an Intel or AMD Windows PC for it. Yours is Windows; the processor is not something this session can see.</li>
   <li><b>Where your migrated projects physically sit.</b> The FAQ says a copy goes to your Claude account and the originals stay put — it does not say where natively-created in-Claude projects live.</li>
   <li><b>Your old <span class="mono">.claude-science</span> folder.</b> Still on your disk, still the only copy of anything you did not add. Nothing here touched it.</li>
