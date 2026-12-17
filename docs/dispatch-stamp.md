@@ -126,10 +126,41 @@ One deliberate use of the same machinery: `recheck_pat` detects *re-measure,
 re-hash, re-verify, two-engine, both engines, byte-identical*. When a dispatch
 genuinely is a re-verification, use that vocabulary so RBQM sees it.
 
-## Unresolved
+## Unresolved — and a flag on the source
 
-`attention:` needs its controlled vocabulary. The Directed Attention Companion
-defines four states; §2.3 names **Fresh** and **Attenuated** directly, and the
-other two are not quoted in any document reachable from here. Fill them from the
-Companion before this goes past draft — guessing two state names would put
-invented terms into a field whose entire value is that it is not invented.
+`attention:` has no controlled vocabulary, and the source it was taken from does
+not check out.
+
+§2.3 of the dispatch architecture attributes a four-state model to "the Directed
+Attention Companion", naming **Fresh** and **Attenuated**. §8 of that same
+document rates the model THICK, *"Retrieved from project knowledge"*.
+
+Searched 2026-12-17: the phrase "Directed Attention" appears in no Drive file
+and in none of the 39 synced skills. The only occurrence reachable from this
+session is §2.3 itself. Craig does not recognise the name.
+
+This does **not** establish that the Companion is fictitious. MAJI project
+knowledge is not readable from a Code session, and it may simply live there. It
+does establish that the THICK rating is unsupported by anything outside the
+document that assigned it — the independence problem §7 raised about its own
+convergences, now pointed at one of its own citations.
+
+Two things follow:
+
+1. **The design does not depend on it.** The argument that exactly one field
+   must be human-supplied stands on its own ground. Only the vocabulary was
+   borrowed.
+2. **Do not fill the vocabulary from the Companion until the Companion is
+   found.** If it cannot be produced, `attention:` should take a scale defined
+   outright rather than inherit terms from an unverified citation. A field whose
+   whole value is that it is not fabricated must not be seeded from a source
+   that might be.
+
+### Provenance of this draft
+
+Written in Claude Code, 2026-12-17, against `qmf.py` as installed in the session
+bundle. Everything about `dispatch_dirs`, `scan_dispatches`, `reproduced_by_ref`
+and the three measurement hazards was read out of that source. The §2.3 and §8
+material was taken from the dispatch architecture document and, until the search
+above, was carried forward without re-verification — the §2.2 failure that
+document itself describes.
